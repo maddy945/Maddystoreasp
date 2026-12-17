@@ -1,0 +1,122 @@
+@model MaddysStore.Web.ViewModels.StoreProductListViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="content">
+        <div class="kicker">New Arrivals</div>
+        <h1>Next-Gen Gaming<br />Starts Here</h1>
+        <p>Discover the latest consoles, games, and accessories. Free shipping on orders over $50!</p>
+        <a href="#products" class="btn">Shop Now</a>
+        <a href="/Store?CategoryId=6" class="btn btn-outline">Browse Consoles</a>
+    </div>
+    <div class="hero-img">
+        <img src="~/images/products/ps5.jpg"
+             alt="PlayStation 5" />
+    </div>
+</section>
+
+<!-- Trade-in Banner -->
+<section class="tradein">
+    <div>
+        <h3>Trade In & <span>Save Big</span></h3>
+        <p>Get credit towards new games and consoles when you trade in your old ones.</p>
+    </div>
+    <a href="/TradeIn" class="btn">Trade Now</a>
+</section>
+
+<!-- Products Section -->
+<section class="section" id="products">
+    <div class="section-head">
+        <h2>Featured Products</h2>
+        <a href="/Store">View All →</a>
+    </div>
+
+    @if (Model?.Products != null && Model.Products.Any())
+    {
+        <div class="grid">
+            @foreach (var product in Model.Products)
+            {
+                <div class="card">
+                    <a href="/Store/Details/@product.Id" class="thumb">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <span class="emoji">🎮</span>
+                        }
+                    </a>
+
+                    <div class="body">
+                        <span class="platform">@product.CategoryName</span>
+                        <h3>@product.Name</h3>
+
+                        <div class="price-row">
+                            <span class="price">$@product.Price.ToString("0.00")</span>
+                        </div>
+
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <button type="submit" class="add-btn">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty">
+            <p>No products found. Check back soon!</p>
+        </div>
+    }
+</section>
+
+<!-- Category Tiles -->
+<section class="section">
+    <div class="section-head">
+        <h2>Shop by Category</h2>
+    </div>
+
+    <div class="tiles">
+        <a href="/Store?CategoryId=6" class="tile"
+           style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">
+            <span>🎮</span>
+            Consoles
+            <small>PS5, Xbox, Switch 2</small>
+        </a>
+
+        <a href="/Store?CategoryId=1" class="tile"
+           style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">
+            <span>🎮</span>
+            Action
+            <small>Fast-paced games</small>
+        </a>
+
+        <a href="/Store?CategoryId=2" class="tile"
+           style="background: linear-gradient(135deg, #0891b2, #0e7490);">
+            <span>🗡️</span>
+            RPG
+            <small>Role-playing adventures</small>
+        </a>
+
+        <a href="/Store?CategoryId=3" class="tile"
+           style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+            <span>🏈</span>
+            Sports
+            <small>Football, basketball, racing</small>
+        </a>
+
+        <a href="/Store?CategoryId=4" class="tile"
+           style="background: linear-gradient(135deg, #10b981, #059669);">
+            <span>🎧</span>
+            Accessories
+            <small>Controllers and more</small>
+        </a>
+    </div>
+</section>
