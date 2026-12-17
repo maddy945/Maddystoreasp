@@ -443,8 +443,12 @@ body {
 .profile-card h1 {
     color: var(--ink);
 }
+
 /* ---------- Profile page ---------- */
-.profile-page { max-width: 780px; margin: 2rem auto; }
+.profile-page {
+    max-width: 780px;
+    margin: 2rem auto;
+}
 .profile-card {
   background: #fff;
   border: 1px solid var(--border);
