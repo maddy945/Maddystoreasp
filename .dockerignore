@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+MaddysStore.Tests/
+.git/
+.github/
+*.zip
+Dockerfile
+docker-compose.yml
+.env
